@@ -10,24 +10,10 @@ const pool = new Pool({
 const db = drizzle(pool);
 
 const SEED_VIDEOS = [
-  // ── Trial videos ─────────────────────────────────────────────────────
+  // ── Trial video — served first for every free generation ─────────────
   {
     title: "The Apple Audition",
     url: "https://www.image2url.com/r2/default/videos/1796334219105-29f2ca3a-4b6a-464d-ad40-ee7919032f49.mp4",
-    poster: null,
-    tier: "trial",
-    durationSeconds: 30,
-  },
-  {
-    title: "Golden Mountain Peaks",
-    url: "https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/BigBuckBunny.mp4",
-    poster: null,
-    tier: "trial",
-    durationSeconds: 30,
-  },
-  {
-    title: "Ocean Sunset Timelapse",
-    url: "https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ElephantsDream.mp4",
     poster: null,
     tier: "trial",
     durationSeconds: 30,
@@ -51,13 +37,6 @@ const SEED_VIDEOS = [
   {
     title: "Neon Rain Street Scene",
     url: "https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerEscapes.mp4",
-    poster: null,
-    tier: "premium",
-    durationSeconds: 60,
-  },
-  {
-    title: "Abstract Particle Storm",
-    url: "https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/SubaruOutbackOnStreetAndDirt.mp4",
     poster: null,
     tier: "premium",
     durationSeconds: 60,
