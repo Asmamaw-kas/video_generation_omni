@@ -94,7 +94,7 @@ export function GeneratorHome({
             value={locked ? config.defaultPrompt : prompt}
             onChange={(e) => setPrompt(e.target.value)}
             readOnly={locked}
-            rows={4}
+            rows={10}
             spellCheck={false}
             className={`w-full resize-none rounded-2xl bg-transparent p-1 text-[14.5px] leading-relaxed outline-none placeholder:text-white/25 ${
               locked ? "cursor-not-allowed text-white/55" : "text-white/90"

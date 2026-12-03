@@ -1,22 +1,23 @@
-/**
- * Seed script — populates the videos table with demo entries.
- * Run once after pushing the schema:
- *   npx tsx scripts/seed.ts
- *
- * The app serves videos from this table as "AI-generated" results.
- * Replace the URLs below with your own hosted video files.
- */
 import "dotenv/config";
 import { drizzle } from "drizzle-orm/node-postgres";
 import { Pool } from "pg";
 import { videos } from "../src/db/schema";
 
-const pool = new Pool({ connectionString: process.env.DATABASE_URL! });
+const pool = new Pool({
+  connectionString: process.env.DATABASE_URL!,
+  ssl: { rejectUnauthorized: false },
+});
 const db = drizzle(pool);
 
 const SEED_VIDEOS = [
-  // ── Trial (30-second) videos ──────────────────────────────────────────
-  // Replace these with your own hosted .mp4 files (Cloudflare R2, S3, etc.)
+  // ── Trial videos ─────────────────────────────────────────────────────
+  {
+    title: "The Apple Audition",
+    url: "https://www.image2url.com/r2/default/videos/1796334219105-29f2ca3a-4b6a-464d-ad40-ee7919032f49.mp4",
+    poster: null,
+    tier: "trial",
+    durationSeconds: 30,
+  },
   {
     title: "Golden Mountain Peaks",
     url: "https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/BigBuckBunny.mp4",
@@ -32,7 +33,14 @@ const SEED_VIDEOS = [
     durationSeconds: 30,
   },
 
-  // ── Premium (60-second) videos ────────────────────────────────────────
+  // ── Premium videos ───────────────────────────────────────────────────
+  {
+    title: "The Apple Audition — Premium",
+    url: "https://www.image2url.com/r2/default/videos/1796334219105-29f2ca3a-4b6a-464d-ad40-ee7919032f49.mp4",
+    poster: null,
+    tier: "premium",
+    durationSeconds: 60,
+  },
   {
     title: "Cinematic City Flyover",
     url: "https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerBlazes.mp4",
@@ -59,10 +67,7 @@ const SEED_VIDEOS = [
 async function main() {
   console.log("🌱  Seeding videos table...");
   for (const v of SEED_VIDEOS) {
-    await db
-      .insert(videos)
-      .values(v)
-      .onConflictDoNothing();
+    await db.insert(videos).values(v).onConflictDoNothing();
     console.log(`  ✓ ${v.tier.padEnd(8)} ${v.title}`);
   }
   console.log("✅  Done.");
