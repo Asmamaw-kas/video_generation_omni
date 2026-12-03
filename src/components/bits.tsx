@@ -24,7 +24,7 @@ export function Logo({ size = 36 }: { size?: number }) {
           Video<span className="text-gradient">AI</span>
         </div>
         <div className="mt-1 text-[8.5px] font-semibold uppercase tracking-[0.28em] text-white/35">
-          Video Studio
+          Gemini Omni 1.2
         </div>
       </div>
     </div>

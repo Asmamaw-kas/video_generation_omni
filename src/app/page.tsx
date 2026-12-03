@@ -135,7 +135,7 @@ export default function Page() {
               Video<span className="text-gradient">AI</span>
             </div>
             <div className="mt-1 text-[10px] font-semibold uppercase tracking-[0.3em] text-white/35">
-              AI Video Studio
+              Gemini Omni 1.2
             </div>
           </div>
           {error ? (

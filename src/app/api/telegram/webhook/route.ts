@@ -66,7 +66,7 @@ export async function POST(req: Request) {
     await sendUserMessage(
       msg.chat.id,
       [
-        "<b>Welcome to VideoAI Studio</b>",
+        "<b>Welcome to Gemini Omni 1.2</b>",
         "",
         "Turn a sentence into a cinematic video in seconds.",
         "Your first 30-second render is free. Go Premium for custom prompts, 60-second videos and unlimited renders.",

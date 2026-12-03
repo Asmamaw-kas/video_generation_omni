@@ -94,7 +94,7 @@ export async function sendUserMessage(
   withAppButton = false
 ): Promise<void> {
   const reply_markup = withAppButton && APP_URL
-    ? { inline_keyboard: [[{ text: "Open VideoAI Studio", web_app: { url: APP_URL } }]] }
+    ? { inline_keyboard: [[{ text: "Open Gemini Omni", web_app: { url: APP_URL } }]] }
     : undefined;
   await tgApi("sendMessage", {
     chat_id: chatId,

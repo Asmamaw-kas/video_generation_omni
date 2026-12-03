@@ -3,8 +3,8 @@ import type { ReactNode } from "react";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "VideoAI — AI Video Studio",
-  description: "Turn a sentence into a cinematic video. Telegram Mini App powered by AI.",
+  title: "VideoAI — Gemini Omni 1.2",
+  description: "Turn a sentence into a cinematic video. Telegram Mini App powered by Gemini Omni 1.2.",
 };
 
 export const viewport: Viewport = {
