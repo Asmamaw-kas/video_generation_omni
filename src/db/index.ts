@@ -14,18 +14,23 @@ function getDb(): NodePgDatabase {
     throw new Error("DATABASE_URL environment variable is required");
   }
 
-  const pool = new Pool({ connectionString: databaseUrl });
+  const pool = new Pool({
+    connectionString: databaseUrl,
+    // Works for both Render internal and external connections.
+    // rejectUnauthorized:false accepts self-signed certs used on Render's
+    // internal network without breaking external SSL connections.
+    ssl: { rejectUnauthorized: false },
+  });
 
   if (process.env.NODE_ENV !== "production") {
     globalForDb.__pgPool = pool;
     globalForDb.__drizzleDb = drizzle(pool);
+    return globalForDb.__drizzleDb;
   }
 
   return drizzle(pool);
 }
 
-// Export a lazy proxy so the module can be imported at build time
-// without DATABASE_URL — the error is only thrown on first query.
 export const db = new Proxy({} as NodePgDatabase, {
   get(_target, prop) {
     return (getDb() as unknown as Record<string | symbol, unknown>)[prop];
